@@ -1,0 +1,12 @@
+stvplay
+
+En fristående, inofficiell klient för SVT Play.
+
+Denna vibekodades en kväll efter frustration av att SVT Play fungerar dåligt.
+
+Är denna bättre? Kanske om man vill ha något bare bones utan ett rörigt och 
+obegripligt användargränssnitt som bara gör en förbannad varje jävla gång
+man ska hitta rätt på nyheterna...
+
+Källkoden finns på https://github.com/odeneriksson/stvplay
+

@@ -1,0 +1,23 @@
+package se.stvplay.app;
+import android.content.*;
+import org.json.*;
+import java.util.*;
+final class Store {
+    final SharedPreferences prefs;
+    final Set<String> seen,hidden,families,words;
+    final LinkedHashMap<String,Program> saved=new LinkedHashMap<>(), history=new LinkedHashMap<>(), suppressed=new LinkedHashMap<>();
+    Store(Context c){prefs=c.getSharedPreferences("stvplay",Context.MODE_PRIVATE);seen=set("seen");hidden=set("hidden");families=set("families");words=set("words");load("saved",saved);load("history",history);load("suppressed",suppressed);}
+    Set<String> set(String key){return new HashSet<>(prefs.getStringSet(key,Collections.emptySet()));}
+    boolean blocked(Program p){return p.blocked(hidden,families,words);}
+    void toggle(Set<String>s,String x){if(!s.remove(x))s.add(x);}
+    void toggleSaved(Program p){if(saved.remove(p.id)==null)saved.put(p.id,p);save();}
+    void toggleSeen(Program p){toggle(seen,p.id);if(seen.contains(p.id))history.put(p.id,p);else history.remove(p.id);save();}
+    void hide(Program p,boolean family){if(family)families.add(p.family());else hidden.add(p.id);suppressed.put(p.id,p);save();}
+    void restore(Program p){hidden.remove(p.id);families.remove(p.family());suppressed.remove(p.id);save();}
+    void save(){prefs.edit().putStringSet("seen",new HashSet<>(seen)).putStringSet("hidden",new HashSet<>(hidden)).putStringSet("families",new HashSet<>(families)).putStringSet("words",new HashSet<>(words)).putString("saved",pack(saved)).putString("history",pack(history)).putString("suppressed",pack(suppressed)).apply();}
+    static String pack(Map<String,Program> m){JSONArray a=new JSONArray();for(Program p:m.values())try{a.put(new JSONObject().put("id",p.id).put("title",p.title).put("description",p.description).put("series",p.series).put("seriesKey",p.seriesKey).put("category",p.category).put("path",p.path).put("videoId",p.videoId).put("published",p.published).put("expires",p.expires).put("duration",p.duration).put("collection",p.collection).put("live",p.live));}catch(JSONException ignored){}return a.toString();}
+    static Program unpack(JSONObject j){Program p=new Program();p.id=j.optString("id");p.title=j.optString("title");p.description=j.optString("description");p.series=j.optString("series");p.seriesKey=j.optString("seriesKey");p.category=j.optString("category");p.path=j.optString("path");p.videoId=j.optString("videoId");p.published=j.optString("published");p.expires=j.optString("expires");p.duration=j.optInt("duration");p.collection=j.optBoolean("collection");p.live=j.optBoolean("live");return p;}
+    void load(String key,Map<String,Program> m){try{JSONArray a=new JSONArray(prefs.getString(key,"[]"));for(int i=0;i<a.length();i++){Program p=unpack(a.getJSONObject(i));m.put(p.id,p);}}catch(Exception ignored){}}
+    void cache(String key,List<Program> list){LinkedHashMap<String,Program> m=new LinkedHashMap<>();for(Program p:list)m.put(p.id,p);prefs.edit().putString("cache_"+key,pack(m)).apply();}
+    List<Program> cache(String key){LinkedHashMap<String,Program> m=new LinkedHashMap<>();load("cache_"+key,m);return new ArrayList<>(m.values());}
+}
