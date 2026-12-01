@@ -19,3 +19,4 @@ keystore.properties
 signing.properties
 secrets/
 .DS_Store
+/GITHUB.md

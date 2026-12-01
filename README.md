@@ -4,7 +4,7 @@
 
 **Aktuell utvecklingsversion: 0.1.4-alpha** · Android 8.0+ · GPL-3.0-only
 
-[Versionshistorik](CHANGELOG.md) · [GitHub och signering](GITHUB.md) · [Licens](LICENSE)
+[Versionshistorik](CHANGELOG.md) · [Licens](LICENSE)
 
 När den första signerade versionen publicerats finns den under [GitHub Releases](https://github.com/odeneriksson/stvplay/releases).
 
@@ -34,7 +34,7 @@ Knappen **About** finns i appens övre högra hörn. Välj **Redigera** för att
 
 ## Bygg på Fedora / Linux
 
-Förutsätter Android Studio eller Android SDK command-line tools, Android SDK Platform 35, Build Tools 35.0.0, JDK 17 samt curl/unzip om Gradle 8.9 inte redan finns. `./bootstrap-wrapper.sh` genererar de officiella Wrapper-filerna med verifierade kontrollsummor för Gradle 8.9; `./build.sh` gör detta automatiskt om det behövs. Gradle hämtar Android Gradle Plugin 8.7.3, Media3 1.5.1 och jsoup 1.18.3 från deras ordinarie paketkällor. Dessa är valda kompatibilitetsversioner, inte ett påstående om att de är de senaste.
+Förutsätter Android Studio eller Android SDK command-line tools, Android SDK Platform 35, Build Tools 35.0.0 och JDK 17. Gradle Wrapper ingår i repot och hämtar Gradle 8.9 vid behov. Gradle hämtar Android Gradle Plugin 8.7.3, Media3 1.5.1 och jsoup 1.18.3 från deras ordinarie paketkällor.
 
 ```bash
 sudo dnf install java-17-openjdk-devel android-tools unzip curl
@@ -53,7 +53,7 @@ sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
 
 Färdig debug-APK vid lyckat bygge: `app/build/outputs/apk/debug/app-debug.apk`.
 
-Alternativ: kör först `./bootstrap-wrapper.sh` och öppna katalogen i Android Studio. GitHub Actions bygger debug-APK vid push eller pull request och publicerar en signerad release när du pushar en versionstagg och signeringshemligheterna är konfigurerade. Se [GITHUB.md](GITHUB.md). Inget har laddats upp till GitHub automatiskt.
+Alternativ: öppna projektkatalogen i Android Studio. GitHub Actions bygger debug-APK vid push eller pull request och publicerar en signerad release när en versionstagg pushas och signeringshemligheterna är konfigurerade.
 
 ## Installera på Android TV
 
@@ -69,8 +69,8 @@ Stäng gärna av nätverksfelsökning efter installation. Android 8.0/API 26 ell
 
 ## Teststatus och begränsningar
 
-- `./test.sh` kör 7 rena Java-assertioner för sökning, skiftlägeshantering samt blockering av ord, serie och program. De har passerat i leveransmiljön.
-- Version 0.1.0-alpha har byggts och startats på användarens Android 9-TV. Version 0.1.4-alpha är inte Android-kompilerad eller testad på TV i leveransmiljön; Android SDK och Gradle saknas här. CI och Wrapper-bootstrap har inte körts med nätåtkomst här. SVT:s API-adapter är oförändrad.
+- `./test.sh` kör 7 rena Java-assertioner för sökning, skiftlägeshantering samt blockering av ord, serie och program.
+- Version 0.1.0-alpha har byggts och startats på en Android 9-TV. Fullständig verifiering av senare versioner på Android TV och av CI återstår. SVT:s API-adapter är oförändrad i 0.1.4-alpha.
 - Inga geografiska spärrar, ålders- eller andra åtkomstkontroller kringgås. DRM-uppspelning implementeras inte. Vid rättighetsfel visas ett felmeddelande.
 - Utgångsdatum, publiceringstid, beskrivning, kategori och seriens namn visas/används där API:t levererar dessa fält. Saknade metadata uppfinns inte. Ingen garanti om att senaste-listan täcker hela SVT-utbudet.
 - Stabil identitet för ett avsnitt mellan olika katalogvyer kan kräva ytterligare API-normalisering; serieblockering matchar normaliserat serienamn. Kategoriblockering via ord är begränsad till de metadata som levererats.
