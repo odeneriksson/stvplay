@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.7-alpha — 2026-12-01
+
+- Min lista: valbar manuell ordning, A–Ö, Ö–A samt nyast eller äldst publicerat.
+- Flytta rader med fjärrkontrollen, spara med OK eller avbryt med Bakåt.
+- Sorteringsläge och manuell ordning sparas lokalt; befintliga favoriter bevaras.
+- About heter nu Om i gränssnittet; redigerbar text och tidigare sparade uppgifter bevaras.
+- Avsluta-knapp i huvudvyn för att stänga appen och återgå till föregående skärm.
+
+## 0.1.6-alpha — 2026-12-01
+
+- Fem nya tidsgränser för automatisk döljning: 100, 200, 300, 400 och 500 ms.
+- Tidigare sparade tidsgränser och standardvärdet 5 sekunder bevaras.
+
+## 0.1.5-alpha — 2026-12-01
+
+- Inställning för automatisk döljning av spelarkontroller: 2, 3, 5 (standard), 10, 15, 30, 60 sekunder eller aldrig.
+- Pil nedåt åt höger i spelaren döljer kontrollpanelen direkt; uppåtpil från centrala uppspelningsknappar gör samma sak. OK eller en riktningsknapp visar kontrollerna igen.
+- Hela kontrollpanelen döljs utan animering; inställningen sparas lokalt.
+
 ## 0.1.4-alpha — 2026-12-01
 
 - Förberedelser för publicering av källkod på GitHub under GPL-3.0-only.

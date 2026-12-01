@@ -42,8 +42,8 @@ final class AboutDialog {
         scroll.setFillViewport(false);
         scroll.addView(description);
         content.addView(scroll,new LinearLayout.LayoutParams(-1,Math.min(host.dp(240),host.getResources().getDisplayMetrics().heightPixels/3)));
-        AlertDialog dialog=new AlertDialog.Builder(host).setTitle("About").setView(content)
-            .setPositiveButton("Redigera",(d,w)->new SwedishKeyboard(host).show("Redigera About",value,"Spara",s->{
+        AlertDialog dialog=new AlertDialog.Builder(host).setTitle("Om stvplay").setView(content)
+            .setPositiveButton("Redigera",(d,w)->new SwedishKeyboard(host).show("Redigera information om stvplay",value,"Spara",s->{
                 host.store.prefs.edit().putString(KEY,s).apply();show();
             },true))
             .setNeutralButton("Återställ",(d,w)->confirmReset())
@@ -52,7 +52,7 @@ final class AboutDialog {
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
     }
     private void confirmReset(){
-        new AlertDialog.Builder(host).setTitle("Återställ About?")
+        new AlertDialog.Builder(host).setTitle("Återställ information om stvplay?")
             .setMessage("Din egen text ersätts med appens standardtext.")
             .setPositiveButton("Återställ",(d,w)->{host.store.prefs.edit().remove(KEY).apply();show();})
             .setNegativeButton("Avbryt",(d,w)->show()).show();

@@ -2,7 +2,7 @@
 
 ![Build stvplay](https://github.com/odeneriksson/stvplay/actions/workflows/build.yml/badge.svg)
 
-**Aktuell utvecklingsversion: 0.1.4-alpha** · Android 8.0+ · GPL-3.0-only
+**Aktuell utvecklingsversion: 0.1.7-alpha** · Android 8.0+ · GPL-3.0-only
 
 [Versionshistorik](CHANGELOG.md) · [Licens](LICENSE)
 
@@ -22,15 +22,25 @@ Inofficiell, fristående Android TV- och Android-klient för SVT Play. Ingen kop
 - Eget svenskt skärmtangentbord med Å, Ä och Ö för sökning, listfilter och blockerade ord. Ingen extern SVT-app öppnas. Sökfrågan sparas lokalt, uppdatering upprepar sökningen och sökresultat visar även sedda avsnitt som standard.
 - Ingen egen server, inga konton, ingen egen telemetri, inga annonsbibliotek. Vid vanlig användning görs nätanrop till SVT och de leverantörer SVT:s videolänkar pekar på. Vid röstsökning kan TV:ns taligenkänning använda sin egen nättjänst. Lokal data lagras i Android SharedPreferences; inte SQLite i denna version.
 
+## Sortera och flytta i Min lista
+
+Välj **Sortera** i Min lista för manuell ordning, A–Ö (standard), Ö–A, nyast eller äldst publicerat. Program utan känt publiceringsdatum hamnar sist. Sorteringsläget sparas lokalt. För att flytta ett program, välj raden och sedan **Flytta rad**. Uppåt/nedåt flyttar programmet; OK sparar och Bakåt avbryter. Flyttningen utgår från hela listan i aktuell sorteringsordning, även om listan är filtrerad. När du sparar växlar appen till manuell ordning. Om du bara växlar sorteringsläge bevaras den manuella ordningen. Nya favoriter läggs sist i den manuella ordningen.
+
+## Spelarkontroller
+
+Välj **Inställningar** i huvudvyn för att bestämma när kontrollerna ska döljas automatiskt: 100, 200, 300, 400 eller 500 ms; 2, 3, 5 (standard), 10, 15, 30 eller 60 sekunder; eller aldrig. De kortaste tiderna kan göra det svårt att navigera mellan kontrollerna med fjärrkontrollen. Tiden gäller även vid paus. Valet sparas lokalt. Välj pilen ↘ i spelarens nedre knapprad, eller tryck uppåt från de centrala uppspelningsknapparna, för att dölja panelen direkt. OK eller en riktningsknapp visar kontrollerna igen. Bakåt lämnar fortfarande spelaren.
+
 ## Röstsökning på svenska
 
 Välj **Sök → Sök med rösten** med fjärrkontrollen och säg ett programnamn eller sökord. När talet har tolkats startar sökningen automatiskt. Vid fel eller avbrott finns det svenska skärmtangentbordet kvar. Taligenkänningen begär `sv-SE` men den installerade tjänsten styr det faktiska språkstödet och eventuell nätanvändning. Androids röstdialog används i första hand; om den saknas försöker appen använda Androids taligenkänningstjänst direkt och begär vid behov mikrofonbehörighet. Mikrofonen är inte ett installationskrav. Ingen egen ljudinspelning, ingen egen talserver och ingen ny tredjepartsbibliotek. Fjärrkontrollens globala mikrofonknapp styrs av TV:ns system och är inte övertagen av stvplay.
 
-## Egen About-text
+## Om och Avsluta
 
-Knappen **About** finns i appens övre högra hörn. Välj **Redigera** för att ändra texten med det svenska skärmtangentbordet (stora/små bokstäver via Aa, radbrytning via Ny rad). Texten lagras lokalt, även efter omstart och uppdatering med samma signeringsnyckel. **Återställ** återgår till den medföljande texten efter bekräftelse.
+Knappen **Om** finns i appens övre högra hörn. Välj **Redigera** för att ändra texten med det svenska skärmtangentbordet (stora/små bokstäver via Aa, radbrytning via Ny rad). Texten lagras lokalt, även efter omstart och uppdatering med samma signeringsnyckel. **Återställ** återgår till den medföljande texten efter bekräftelse.
 
-Ändra `app/src/main/assets/about.txt` (UTF-8) före bygget för att bestämma standardtexten i APK-filen. Om About redan har redigerats på TV:n behöver du välja Återställ för att se en ny standardtext. Versionsnumret visas separat och hämtas från APK:n.
+Ändra `app/src/main/assets/about.txt` (UTF-8) före bygget för att bestämma standardtexten i APK-filen. Om informationen redan har redigerats på TV:n behöver du välja Återställ för att se en ny standardtext. Versionsnumret visas separat och hämtas från APK:n.
+
+Knappen **Avsluta** stänger appens aktivitet och tar bort den från listan över senaste appar. När appen startats från TV:ns launcher återgår du dit. Favoriter, historik och inställningar bevaras.
 
 ## Bygg på Fedora / Linux
 
@@ -69,8 +79,8 @@ Stäng gärna av nätverksfelsökning efter installation. Android 8.0/API 26 ell
 
 ## Teststatus och begränsningar
 
-- `./test.sh` kör 7 rena Java-assertioner för sökning, skiftlägeshantering samt blockering av ord, serie och program.
-- Version 0.1.0-alpha har byggts och startats på en Android 9-TV. Fullständig verifiering av senare versioner på Android TV och av CI återstår. SVT:s API-adapter är oförändrad i 0.1.4-alpha.
+- `./test.sh` kör 7 filtertester och 16 sorterings- och flyttester som rena Java-assertioner.
+- Versionerna 0.1.0-alpha och 0.1.4-alpha har provkörts på en Android 9-TV. Fullständig verifiering av 0.1.7-alpha på Android TV och av CI återstår. SVT:s API-adapter är oförändrad sedan 0.1.4-alpha.
 - Inga geografiska spärrar, ålders- eller andra åtkomstkontroller kringgås. DRM-uppspelning implementeras inte. Vid rättighetsfel visas ett felmeddelande.
 - Utgångsdatum, publiceringstid, beskrivning, kategori och seriens namn visas/används där API:t levererar dessa fält. Saknade metadata uppfinns inte. Ingen garanti om att senaste-listan täcker hela SVT-utbudet.
 - Stabil identitet för ett avsnitt mellan olika katalogvyer kan kräva ytterligare API-normalisering; serieblockering matchar normaliserat serienamn. Kategoriblockering via ord är begränsad till de metadata som levererats.

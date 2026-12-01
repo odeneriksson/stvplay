@@ -7,10 +7,25 @@ final class Store {
     final Set<String> seen,hidden,families,words;
     final LinkedHashMap<String,Program> saved=new LinkedHashMap<>(), history=new LinkedHashMap<>(), suppressed=new LinkedHashMap<>();
     Store(Context c){prefs=c.getSharedPreferences("stvplay",Context.MODE_PRIVATE);seen=set("seen");hidden=set("hidden");families=set("families");words=set("words");load("saved",saved);load("history",history);load("suppressed",suppressed);}
+    static final int[] PLAYER_HIDE_MS={100,200,300,400,500,2000,3000,5000,10000,15000,30000,60000,0};
+    int playerHideMs(){
+        // Preserve the saved seconds-based timeout from 0.1.5-alpha.
+        int ms=prefs.getInt("playerHideMs",prefs.getInt("playerHideSeconds",5)*1000);
+        for(int value:PLAYER_HIDE_MS)if(ms==value)return ms;
+        return 5000;
+    }
+    void setPlayerHideMs(int ms){prefs.edit().putInt("playerHideMs",ms).apply();}
     Set<String> set(String key){return new HashSet<>(prefs.getStringSet(key,Collections.emptySet()));}
     boolean blocked(Program p){return p.blocked(hidden,families,words);}
     void toggle(Set<String>s,String x){if(!s.remove(x))s.add(x);}
     void toggleSaved(Program p){if(saved.remove(p.id)==null)saved.put(p.id,p);save();}
+    SavedOrder.Mode savedSort(){return SavedOrder.Mode.read(prefs.getString("savedSort","TITLE_ASC"));}
+    void setSavedSort(SavedOrder.Mode mode){prefs.edit().putString("savedSort",mode.name()).apply();}
+    void saveManualOrder(List<Program> order){
+        LinkedHashMap<String,Program> updated=SavedOrder.reordered(saved,order);
+        saved.clear();saved.putAll(updated);
+        prefs.edit().putString("saved",pack(saved)).putString("savedSort",SavedOrder.Mode.MANUAL.name()).apply();
+    }
     void toggleSeen(Program p){toggle(seen,p.id);if(seen.contains(p.id))history.put(p.id,p);else history.remove(p.id);save();}
     void hide(Program p,boolean family){if(family)families.add(p.family());else hidden.add(p.id);suppressed.put(p.id,p);save();}
     void restore(Program p){hidden.remove(p.id);families.remove(p.family());suppressed.remove(p.id);save();}
