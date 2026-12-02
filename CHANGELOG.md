@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8-alpha — 2026-12-02
+
+- Nya stvplay-startikoner och TV-banners i fem skärmdensiteter.
+- Explicita ikon- och bannerdeklarationer för MainActivity; versionshöjning för att underlätta launcher-uppdatering.
+- Oförändrat paketnamn och Android 9-stöd.
+
 ## 0.1.7-alpha — 2026-12-01
 
 - Min lista: valbar manuell ordning, A–Ö, Ö–A samt nyast eller äldst publicerat.

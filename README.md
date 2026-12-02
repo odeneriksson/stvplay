@@ -2,7 +2,7 @@
 
 ![Build stvplay](https://github.com/odeneriksson/stvplay/actions/workflows/build.yml/badge.svg)
 
-**Aktuell utvecklingsversion: 0.1.7-alpha** · Android 8.0+ · GPL-3.0-only
+**Aktuell utvecklingsversion: 0.1.8-alpha** · Android 8.0+ · GPL-3.0-only
 
 [Versionshistorik](CHANGELOG.md) · [Licens](LICENSE)
 
@@ -18,7 +18,7 @@ Inofficiell, fristående Android TV- och Android-klient för SVT Play. Ingen kop
 - Dölj program eller serier; återställ från Dolda. Filtrera bort nyckelord (kommaavgränsade).
 - Min lista, Sedda, visa osedda, lokal lagring mellan starter.
 - Media3/ExoPlayer med HLS, DASH, MP4, stöd för separata WebVTT-texter, automatisk sparning av avspelningsposition och markering som sedd vid slutet av ett program.
-- Startikon och Android TV-banner för Android TV/Google TV och kompatibla alternativa launchers.
+- Densitetsanpassade startikoner och Android TV-banners i mipmap-resurser, deklarerade för både appen och startaktiviteten.
 - Eget svenskt skärmtangentbord med Å, Ä och Ö för sökning, listfilter och blockerade ord. Ingen extern SVT-app öppnas. Sökfrågan sparas lokalt, uppdatering upprepar sökningen och sökresultat visar även sedda avsnitt som standard.
 - Ingen egen server, inga konton, ingen egen telemetri, inga annonsbibliotek. Vid vanlig användning görs nätanrop till SVT och de leverantörer SVT:s videolänkar pekar på. Vid röstsökning kan TV:ns taligenkänning använda sin egen nättjänst. Lokal data lagras i Android SharedPreferences; inte SQLite i denna version.
 
