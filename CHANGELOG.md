@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.9-alpha — 2026-12-02
+
+- Bildkvalitet: automatiskt, högsta tillgängliga, 1080p, 720p, 576p, 480p eller 360p.
+- Stödda videospår väljs efter upplösning och bithastighet; manuella val kan ändras under uppspelning.
+- Valbar teknisk uppspelningsinformation med uppdatering varje sekund.
+- Ny Bild-knapp i spelaren och snabbåtkomst med långt OK-tryck från dold kontrollpanel eller MENU/INFO där fjärrkontrollen stöder det.
+- Kvalitetsläge och informationsruta sparas lokalt. Inga nya beroenden eller ändrade Android-versionskrav.
+
 ## 0.1.8-alpha — 2026-12-02
 
 - Nya stvplay-startikoner och TV-banners i fem skärmdensiteter.

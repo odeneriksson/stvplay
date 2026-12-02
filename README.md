@@ -2,11 +2,11 @@
 
 ![Build stvplay](https://github.com/odeneriksson/stvplay/actions/workflows/build.yml/badge.svg)
 
-**Aktuell utvecklingsversion: 0.1.8-alpha** · Android 8.0+ · GPL-3.0-only
+**Aktuell utvecklingsversion: 0.1.9-alpha** · Android 8.0+ · GPL-3.0-only
 
 [Versionshistorik](CHANGELOG.md) · [Licens](LICENSE)
 
-När den första signerade versionen publicerats finns den under [GitHub Releases](https://github.com/odeneriksson/stvplay/releases).
+Signerade versioner finns under [GitHub Releases](https://github.com/odeneriksson/stvplay/releases).
 
 Inofficiell, fristående Android TV- och Android-klient för SVT Play. Ingen koppling till SVT. stvplay är ett utvecklingsprojekt, inte en färdig eller verifierad ersättare för SVT Play.
 
@@ -28,7 +28,19 @@ Välj **Sortera** i Min lista för manuell ordning, A–Ö (standard), Ö–A, n
 
 ## Spelarkontroller
 
-Välj **Inställningar** i huvudvyn för att bestämma när kontrollerna ska döljas automatiskt: 100, 200, 300, 400 eller 500 ms; 2, 3, 5 (standard), 10, 15, 30 eller 60 sekunder; eller aldrig. De kortaste tiderna kan göra det svårt att navigera mellan kontrollerna med fjärrkontrollen. Tiden gäller även vid paus. Valet sparas lokalt. Välj pilen ↘ i spelarens nedre knapprad, eller tryck uppåt från de centrala uppspelningsknapparna, för att dölja panelen direkt. OK eller en riktningsknapp visar kontrollerna igen. Bakåt lämnar fortfarande spelaren.
+Välj **Inställningar → Dölj spelarkontroller efter** i huvudvyn för att bestämma när kontrollerna ska döljas automatiskt: 100, 200, 300, 400 eller 500 ms; 2, 3, 5 (standard), 10, 15, 30 eller 60 sekunder; eller aldrig. De kortaste tiderna kan göra det svårt att navigera mellan kontrollerna med fjärrkontrollen. Tiden gäller även vid paus. Valet sparas lokalt. Välj pilen ↘ i spelarens nedre knapprad, eller tryck uppåt från de centrala uppspelningsknapparna, för att dölja panelen direkt. OK eller en riktningsknapp visar kontrollerna igen. Bakåt lämnar fortfarande spelaren.
+
+## Bildkvalitet och uppspelningsinformation
+
+Välj **Inställningar → Bildkvalitet** i huvudvyn eller **Bild** i spelarens nedre knapprad. Med dolda kontroller kan du även hålla inne OK tills fjärrkontrollen skickar en upprepning och sedan släppa knappen; MENU eller INFO fungerar om fjärrkontrollen har dessa knappar och Android skickar dem till appen.
+
+- **Automatisk** (standard): Media3:s adaptiva kvalitetsval.
+- **Högsta tillgängliga kvalitet**: högsta upplösning bland stödda videospår i den valda strömmen; vid samma upplösning prioriteras högre bithastighet.
+- **1080p, 720p, 576p, 480p eller 360p**: välj bästa stödda upplösning upp till målet, annars lägsta stödda upplösning ovanför målet. Om upplösningar saknas i metadata används automatiskt val när ett specifikt mål har valts.
+
+Manuella val låser videospåret och kan orsaka buffring om nätet inte räcker till. Ljud och undertexter påverkas inte av kvalitetsvalet. Kvalitetsvalet sparas lokalt och kan ändras under pågående uppspelning, utan att öppna programmet på nytt. En kort övergång kan uppstå. SVT:s källmaterial och enhetens avkodarstöd avgör vilken kvalitet som är möjlig.
+
+**Teknisk uppspelningsinformation** (av som standard) visar upplösning, bildfrekvens enligt formatet, deklarerad bithastighet för videospåret (inte uppmätt nätverkshastighet), MIME-format, protokoll, buffert, tappade bildrutor enligt avkodarens räknare och aktuellt kvalitetsläge. Informationen uppdateras varje sekund och ligger kvar även när spelarkontrollerna döljs, tills den stängs av i Bild-menyn. Saknade värden visas som streck.
 
 ## Röstsökning på svenska
 
@@ -79,8 +91,8 @@ Stäng gärna av nätverksfelsökning efter installation. Android 8.0/API 26 ell
 
 ## Teststatus och begränsningar
 
-- `./test.sh` kör 7 filtertester och 16 sorterings- och flyttester som rena Java-assertioner.
-- Versionerna 0.1.0-alpha och 0.1.4-alpha har provkörts på en Android 9-TV. Fullständig verifiering av 0.1.7-alpha på Android TV och av CI återstår. SVT:s API-adapter är oförändrad sedan 0.1.4-alpha.
+- `./test.sh` kör 7 filtertester, 16 sorterings- och flyttester samt 22 bildkvalitetstester som rena Java-assertioner.
+- Versionerna 0.1.0-alpha och 0.1.4-alpha har provkörts på en Android 9-TV. 0.1.8-alpha har byggts via GitHub Actions och publicerats som signerad release. Fullständig Android-kompilering och TV-test av 0.1.9-alpha återstår. SVT:s API-adapter är oförändrad sedan 0.1.4-alpha.
 - Inga geografiska spärrar, ålders- eller andra åtkomstkontroller kringgås. DRM-uppspelning implementeras inte. Vid rättighetsfel visas ett felmeddelande.
 - Utgångsdatum, publiceringstid, beskrivning, kategori och seriens namn visas/används där API:t levererar dessa fält. Saknade metadata uppfinns inte. Ingen garanti om att senaste-listan täcker hela SVT-utbudet.
 - Stabil identitet för ett avsnitt mellan olika katalogvyer kan kräva ytterligare API-normalisering; serieblockering matchar normaliserat serienamn. Kategoriblockering via ord är begränsad till de metadata som levererats.

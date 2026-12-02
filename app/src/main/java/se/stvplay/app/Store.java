@@ -15,6 +15,10 @@ final class Store {
         return 5000;
     }
     void setPlayerHideMs(int ms){prefs.edit().putInt("playerHideMs",ms).apply();}
+    VideoQuality.Mode videoQuality(){return VideoQuality.Mode.read(prefs.getString("videoQuality","AUTO"));}
+    void setVideoQuality(VideoQuality.Mode mode){prefs.edit().putString("videoQuality",mode.name()).apply();}
+    boolean playbackInfo(){return prefs.getBoolean("playbackInfo",false);}
+    void setPlaybackInfo(boolean enabled){prefs.edit().putBoolean("playbackInfo",enabled).apply();}
     Set<String> set(String key){return new HashSet<>(prefs.getStringSet(key,Collections.emptySet()));}
     boolean blocked(Program p){return p.blocked(hidden,families,words);}
     void toggle(Set<String>s,String x){if(!s.remove(x))s.add(x);}

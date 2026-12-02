@@ -72,6 +72,24 @@ public class MainActivity extends Activity {
         }).show();
     }
     void playerSettings(){
+        String[] items={"Dölj spelarkontroller efter","Bildkvalitet: "+store.videoQuality().label,
+            "Teknisk uppspelningsinformation: "+(store.playbackInfo()?"På":"Av")};
+        new AlertDialog.Builder(this).setTitle("Inställningar").setItems(items,(d,n)->{
+            if(n==0)playerHideSettings();
+            else if(n==1)videoQualitySettings();
+            else new AlertDialog.Builder(this).setTitle("Teknisk uppspelningsinformation")
+                .setSingleChoiceItems(new String[]{"Av","På"},store.playbackInfo()?1:0,(choice,i)->{
+                    store.setPlaybackInfo(i==1);choice.dismiss();
+                }).setNegativeButton("Avbryt",null).show();
+        }).setNegativeButton("Stäng",null).show();
+    }
+    void videoQualitySettings(){
+        new AlertDialog.Builder(this).setTitle("Bildkvalitet")
+            .setSingleChoiceItems(VideoQuality.Mode.labels(),store.videoQuality().ordinal(),(d,n)->{
+                store.setVideoQuality(VideoQuality.Mode.values()[n]);d.dismiss();
+            }).setNegativeButton("Avbryt",null).show();
+    }
+    void playerHideSettings(){
         int[] values=Store.PLAYER_HIDE_MS;
         String[] labels=new String[values.length];int selected=0;
         for(int i=0;i<values.length;i++){
