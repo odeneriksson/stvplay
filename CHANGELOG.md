@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.10-alpha — 2026-12-02
+
+- Censurverket (av som standard): lokal undertextbaserad ljudcensur med förhandslästa WebVTT-tidskoder för inspelade program och reaktiv reservmetod för andra textspår.
+- Fem lägen: tystnad, pip, svordomsroulette, Ladugården och Fullständig urspårning. Medföljande syntetiska ljud; egna ord kan använda installerad lokal svensk talsyntes.
+- Redigerbara ordlistor, tidsmarginal, TXT-import och begränsad import av uBlock Origins kosmetiska textfilter. Lokal dags- och totalräknare.
+- Textning: permanent av/svenska/automatik, storlek, färg, bakgrund och placering (standardplacerade textremsor).
+- Bild-knappen heter nu Meny och ger även åtkomst till textning och Censurverket under uppspelning.
+- 34 nya Java-tester för ordmatchning, WebVTT och filterimport. Oförändrade Android-versionskrav och inga nya biblioteksberoenden.
+
 ## 0.1.9-alpha — 2026-12-02
 
 - Bildkvalitet: automatiskt, högsta tillgängliga, 1080p, 720p, 576p, 480p eller 360p.

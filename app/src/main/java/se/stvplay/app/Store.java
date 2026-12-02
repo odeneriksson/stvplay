@@ -19,6 +19,30 @@ final class Store {
     void setVideoQuality(VideoQuality.Mode mode){prefs.edit().putString("videoQuality",mode.name()).apply();}
     boolean playbackInfo(){return prefs.getBoolean("playbackInfo",false);}
     void setPlaybackInfo(boolean enabled){prefs.edit().putBoolean("playbackInfo",enabled).apply();}
+    boolean censorEnabled(){return prefs.getBoolean("censorEnabled",false);}
+    void setCensorEnabled(boolean value){prefs.edit().putBoolean("censorEnabled",value).apply();}
+    CensorRules.Mode censorMode(){return CensorRules.Mode.read(prefs.getString("censorMode","MUTE"));}
+    void setCensorMode(CensorRules.Mode mode){prefs.edit().putString("censorMode",mode.name()).apply();}
+    String censorWords(){return prefs.getString("censorWords",CensorRules.DEFAULT_WORDS);}
+    void setCensorWords(String value){prefs.edit().putString("censorWords",String.join("\n",CensorRules.lines(value))).apply();}
+    String censorReplacements(){return prefs.getString("censorReplacements",CensorRules.DEFAULT_REPLACEMENTS);}
+    void setCensorReplacements(String value){prefs.edit().putString("censorReplacements",String.join("\n",CensorRules.lines(value))).apply();}
+    int censorPadding(){return prefs.getInt("censorPadding",250);}
+    void setCensorPadding(int value){prefs.edit().putInt("censorPadding",value).apply();}
+    private String day(){return new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.ROOT).format(new Date());}
+    long censorToday(){return day().equals(prefs.getString("censorDay",""))?prefs.getLong("censorToday",0):0;}
+    long censorTotal(){return prefs.getLong("censorTotal",0);}
+    void countCensor(){prefs.edit().putString("censorDay",day()).putLong("censorToday",censorToday()+1).putLong("censorTotal",censorTotal()+1).apply();}
+    int subtitleMode(){return Math.max(0,Math.min(2,prefs.getInt("subtitleMode",2)));}
+    void setSubtitleMode(int mode){prefs.edit().putInt("subtitleMode",mode).apply();}
+    int subtitleSize(){return Math.max(0,Math.min(3,prefs.getInt("subtitleSize",1)));}
+    void setSubtitleSize(int size){prefs.edit().putInt("subtitleSize",size).apply();}
+    int subtitleColor(){return Math.max(0,Math.min(1,prefs.getInt("subtitleColor",0)));}
+    void setSubtitleColor(int color){prefs.edit().putInt("subtitleColor",color).apply();}
+    int subtitleBackground(){return Math.max(0,Math.min(2,prefs.getInt("subtitleBackground",1)));}
+    void setSubtitleBackground(int value){prefs.edit().putInt("subtitleBackground",value).apply();}
+    int subtitlePosition(){return Math.max(0,Math.min(2,prefs.getInt("subtitlePosition",0)));}
+    void setSubtitlePosition(int value){prefs.edit().putInt("subtitlePosition",value).apply();}
     Set<String> set(String key){return new HashSet<>(prefs.getStringSet(key,Collections.emptySet()));}
     boolean blocked(Program p){return p.blocked(hidden,families,words);}
     void toggle(Set<String>s,String x){if(!s.remove(x))s.add(x);}

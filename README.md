@@ -2,7 +2,7 @@
 
 ![Build stvplay](https://github.com/odeneriksson/stvplay/actions/workflows/build.yml/badge.svg)
 
-**Aktuell utvecklingsversion: 0.1.9-alpha** · Android 8.0+ · GPL-3.0-only
+**Aktuell utvecklingsversion: 0.1.10-alpha** · Android 8.0+ · GPL-3.0-only
 
 [Versionshistorik](CHANGELOG.md) · [Licens](LICENSE)
 
@@ -32,7 +32,7 @@ Välj **Inställningar → Dölj spelarkontroller efter** i huvudvyn för att be
 
 ## Bildkvalitet och uppspelningsinformation
 
-Välj **Inställningar → Bildkvalitet** i huvudvyn eller **Bild** i spelarens nedre knapprad. Med dolda kontroller kan du även hålla inne OK tills fjärrkontrollen skickar en upprepning och sedan släppa knappen; MENU eller INFO fungerar om fjärrkontrollen har dessa knappar och Android skickar dem till appen.
+Välj **Inställningar → Bildkvalitet** i huvudvyn eller **Meny** i spelarens nedre knapprad. Med dolda kontroller kan du även hålla inne OK tills fjärrkontrollen skickar en upprepning och sedan släppa knappen; MENU eller INFO fungerar om fjärrkontrollen har dessa knappar och Android skickar dem till appen.
 
 - **Automatisk** (standard): Media3:s adaptiva kvalitetsval.
 - **Högsta tillgängliga kvalitet**: högsta upplösning bland stödda videospår i den valda strömmen; vid samma upplösning prioriteras högre bithastighet.
@@ -40,7 +40,27 @@ Välj **Inställningar → Bildkvalitet** i huvudvyn eller **Bild** i spelarens 
 
 Manuella val låser videospåret och kan orsaka buffring om nätet inte räcker till. Ljud och undertexter påverkas inte av kvalitetsvalet. Kvalitetsvalet sparas lokalt och kan ändras under pågående uppspelning, utan att öppna programmet på nytt. En kort övergång kan uppstå. SVT:s källmaterial och enhetens avkodarstöd avgör vilken kvalitet som är möjlig.
 
-**Teknisk uppspelningsinformation** (av som standard) visar upplösning, bildfrekvens enligt formatet, deklarerad bithastighet för videospåret (inte uppmätt nätverkshastighet), MIME-format, protokoll, buffert, tappade bildrutor enligt avkodarens räknare och aktuellt kvalitetsläge. Informationen uppdateras varje sekund och ligger kvar även när spelarkontrollerna döljs, tills den stängs av i Bild-menyn. Saknade värden visas som streck.
+**Teknisk uppspelningsinformation** (av som standard) visar upplösning, bildfrekvens enligt formatet, deklarerad bithastighet för videospåret (inte uppmätt nätverkshastighet), MIME-format, protokoll, buffert, tappade bildrutor enligt avkodarens räknare och aktuellt kvalitetsläge. Informationen uppdateras varje sekund och ligger kvar även när spelarkontrollerna döljs, tills den stängs av i spelarmenyn. Saknade värden visas som streck.
+
+## Textning
+
+Välj **Inställningar → Textning** eller **Meny → Textning** under uppspelning. Lägena är Alltid av, Svenska när tillgängligt och Automatisk (standard). Alla val sparas lokalt. Textstorlek, vit/gul färg, bakgrund och nedre marginal kan ställas in. Uttryckligen positionssatta undertexter kan fortfarande behålla sin källplacering. När Censurverket är på används ett svenskt/odefinierat textspår om det finns, även med visningen avstängd; i automatiskt läge kan detta ge synlig textning. Alltid av döljer alltid textningen.
+
+## Censurverket (experimentellt)
+
+**Inställningar → Censurverket**. Funktionen är av som standard och påverkar inte vanliga visningar förrän den aktiveras. Den ändrar inte SVT:s material, utan tystar spelaren lokalt och kan spela ett kort ersättningsljud.
+
+- **Public service – tystnad**: hela matchande undertextintervallet tystas.
+- **Censurpip**: ett kort pip, följt av tystnad under resten av intervallet.
+- **Svordomsroulette**: välj slumpmässigt bland redigerbara ersättningsord. Sex medföljande syntetiska svenska ordklipp; egna ord kräver en installerad lokal svensk Android-röst, annars används pip.
+- **Ladugården**: slumpmässigt syntetiskt ko-, gris- eller getliknande ljud.
+- **Fullständig urspårning**: slumpmässigt val mellan de fyra andra lägena.
+
+Förbjudna ord och uttryck skrivs ett per rad, matchas skiftlägesokänsligt och med ordgränser. Ordlistan kan kompletteras med appens befintliga programfilter eller importeras via Androids filväljare (UTF-8 TXT, högst 1 MB). uBlock-importen stöder bokstavliga `:has-text`/`:contains` och enkla regexalternativ med `|`, inklusive en omslutande grupp och enkel `\s+`. Avancerade regex-, CSS-, nätverks- och undantagsregler är inte översättbara och ignoreras. Granska importen. Ingen extern filterserver krävs.
+
+Inspelade program med separata WebVTT-filer kan förhandsläsas före uppspelning (svenskt spår prioriteras). Överlappande censurintervall slås samman och en valbar marginal läggs till före/efter. Tidskodsfiler med `X-TIMESTAMP-MAP` förhandsläses inte eftersom de kan använda en annan tidsbas. Vid avsaknad av förhandsläsbara tidskoder (bl.a. direktkanaler) används textremsor som ExoPlayer levererar i realtid. Den metoden har ingen säker förmarginal och kan missa början av ett uttryck eller hela uttryck som inte textas. En matchande realtidsremsa tystas maximalt åtta sekunder om ingen ny cue kommer; när den försvinner tillämpas eftermarginalen. Censur kan omfatta hela meningar, missa fraser som delas mellan separata textremsor och vara osynkroniserad med talet. Hårdkodad text i bilden analyseras inte. Ingen taligenkänning av programljudet ingår.
+
+Ljudläget, marginalen och på/av kan ändras även från spelarmenyn. Ljudvolymen återställs när censurintervallet slutar, vid avstängning och när spelaren stängs. Räknaren visar censurerade uppspelningstillfällen, inte exakt antal ord. Med teknisk uppspelningsinformation aktiverad visas aktuell censurmetod och dagsräknare. All analys och ersättningsljud sker på enheten (hämtning av textfiler från SVT:s angivna länkar); inga nya servrar, konton eller biblioteksberoenden krävs. Bundlade WAV-filer genererades med eSpeak (svensk syntetisk röst) respektive enkel ljudsyntes, inte verkliga djurinspelningar.
 
 ## Röstsökning på svenska
 
@@ -91,8 +111,8 @@ Stäng gärna av nätverksfelsökning efter installation. Android 8.0/API 26 ell
 
 ## Teststatus och begränsningar
 
-- `./test.sh` kör 7 filtertester, 16 sorterings- och flyttester samt 22 bildkvalitetstester som rena Java-assertioner.
-- Versionerna 0.1.0-alpha och 0.1.4-alpha har provkörts på en Android 9-TV. 0.1.8-alpha har byggts via GitHub Actions och publicerats som signerad release. Fullständig Android-kompilering och TV-test av 0.1.9-alpha återstår. SVT:s API-adapter är oförändrad sedan 0.1.4-alpha.
+- `./test.sh` kör 7 filtertester, 16 sorterings- och flyttester, 22 bildkvalitetstester samt 34 censurtester som rena Java-assertioner.
+- Versionerna 0.1.0-alpha och 0.1.4-alpha har provkörts på en Android 9-TV. 0.1.8-alpha har byggts via GitHub Actions och publicerats som signerad release. Fullständig Android-kompilering och TV-test av 0.1.10-alpha återstår. SVT:s API-adapter är oförändrad sedan 0.1.4-alpha.
 - Inga geografiska spärrar, ålders- eller andra åtkomstkontroller kringgås. DRM-uppspelning implementeras inte. Vid rättighetsfel visas ett felmeddelande.
 - Utgångsdatum, publiceringstid, beskrivning, kategori och seriens namn visas/används där API:t levererar dessa fält. Saknade metadata uppfinns inte. Ingen garanti om att senaste-listan täcker hela SVT-utbudet.
 - Stabil identitet för ett avsnitt mellan olika katalogvyer kan kräva ytterligare API-normalisering; serieblockering matchar normaliserat serienamn. Kategoriblockering via ord är begränsad till de metadata som levererats.

@@ -73,10 +73,13 @@ public class MainActivity extends Activity {
     }
     void playerSettings(){
         String[] items={"Dölj spelarkontroller efter","Bildkvalitet: "+store.videoQuality().label,
-            "Teknisk uppspelningsinformation: "+(store.playbackInfo()?"På":"Av")};
+            "Teknisk uppspelningsinformation: "+(store.playbackInfo()?"På":"Av"),
+            "Textning", "Censurverket: "+(store.censorEnabled()?"På":"Av")};
         new AlertDialog.Builder(this).setTitle("Inställningar").setItems(items,(d,n)->{
             if(n==0)playerHideSettings();
             else if(n==1)videoQualitySettings();
+            else if(n==3)SubtitleSettings.show(this,store,()->{});
+            else if(n==4)CensorSettings.show(this);
             else new AlertDialog.Builder(this).setTitle("Teknisk uppspelningsinformation")
                 .setSingleChoiceItems(new String[]{"Av","På"},store.playbackInfo()?1:0,(choice,i)->{
                     store.setPlaybackInfo(i==1);choice.dismiss();
@@ -136,6 +139,7 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed(){if(returnToSearch){runSearch(lastSearch,false);}else if(!current.equals("Nytt")){go("Nytt");}else super.onBackPressed();}
     @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
         super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode==CensorSettings.IMPORT_REQUEST){if(resultCode==RESULT_OK)CensorSettings.importFile(this,data);return;}
         if(voiceSearch!=null)voiceSearch.onActivityResult(requestCode,resultCode,data);
     }
     @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){
